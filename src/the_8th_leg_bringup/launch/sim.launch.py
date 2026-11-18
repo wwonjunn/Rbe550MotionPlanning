@@ -20,9 +20,14 @@ def generate_launch_description():
         'config',
         'controllers.yaml'
     )
+    world_file = os.path.join(
+        get_package_share_directory('the_8th_leg_gazebo'),
+        'worlds',
+        'catch_world.sdf'
+    )
     # Start Gazebo
     gazebo = ExecuteProcess(
-        cmd=['gz', 'sim', '-r', 'empty.sdf'],
+        cmd=['gz', 'sim', '-r', world_file],
         output='screen'
     )
 
@@ -38,7 +43,7 @@ def generate_launch_description():
     spawn = Node(
         package='ros_gz_sim',
         executable='create',
-        arguments=['-topic', 'robot_description', '-name', 'the_8th_leg'],
+        arguments=['-topic', 'robot_description', '-name', 'the_8th_leg', '-world', 'catch_world'],
         output='screen'
     )
 

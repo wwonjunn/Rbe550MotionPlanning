@@ -3,6 +3,7 @@ project(the_8th_leg_gazebo)
 
 find_package(ament_cmake REQUIRED)
 
-install(DIRECTORY models DESTINATION share/${PROJECT_NAME})
+install(DIRECTORY models worlds config launch DESTINATION share/${PROJECT_NAME})
+install(PROGRAMS scripts/ball_thrower.py DESTINATION lib/${PROJECT_NAME})
 
 ament_package()
