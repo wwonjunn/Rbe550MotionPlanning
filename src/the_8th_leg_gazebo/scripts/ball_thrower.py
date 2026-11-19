@@ -1,11 +1,5 @@
 #!/usr/bin/env python3
 """ball_thrower: spawns a ball in Gazebo and throws it toward a random point near the arm.
-
-Graph:
-  ball_thrower --(service /world/<w>/remove, /world/<w>/create)--> bridge --> Gazebo
-  ball_thrower --(topic /world/<w>/wrench : EntityWrench)--------> bridge --> Gazebo  (the "push")
-  Gazebo --> bridge --(topic /ball/state : nav_msgs/Odometry)----> ball_thrower (+ later: intercept node)
-  ball_thrower --(topic /ball/target_marker : Marker)-------------> RViz
 """
 import os
 import random

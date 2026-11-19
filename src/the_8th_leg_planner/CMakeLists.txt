@@ -41,8 +41,10 @@ ${visualization_msgs_TARGETS}
 ${moveit_ros_planning_interface_TARGETS}
 )
 
-install(TARGETS rrt_planner rrt_planner_star
-DESTINATION lib/${PROJECT_NAME})
+install(TARGETS rrt_planner rrt_planner_star DESTINATION lib/${PROJECT_NAME})
+install(PROGRAMS scripts/intercept_node.py DESTINATION lib/${PROJECT_NAME})
+install(DIRECTORY config DESTINATION share/${PROJECT_NAME})
+
 
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)
