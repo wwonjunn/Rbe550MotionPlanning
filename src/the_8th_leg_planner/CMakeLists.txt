@@ -12,6 +12,7 @@ find_package(moveit_core REQUIRED)
 find_package(moveit_ros_planning REQUIRED)
 find_package(visualization_msgs REQUIRED)
 find_package(moveit_ros_planning_interface REQUIRED)
+find_package(sensor_msgs REQUIRED)
 
 add_executable(rrt_planner src/rrt_planner.cpp)
 target_include_directories(rrt_planner PUBLIC
@@ -41,10 +42,26 @@ ${visualization_msgs_TARGETS}
 ${moveit_ros_planning_interface_TARGETS}
 )
 
+add_executable(catch_executor src/catch_executor.cpp)
+target_include_directories(catch_executor PUBLIC
+  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+  $<INSTALL_INTERFACE:include/${PROJECT_NAME}>)
+target_compile_features(catch_executor PUBLIC c_std_17 cxx_std_20)
+target_link_libraries(
+catch_executor
+${rclcpp_TARGETS}
+${moveit_core_TARGETS}
+${moveit_ros_planning_TARGETS}
+${visualization_msgs_TARGETS}
+${moveit_ros_planning_interface_TARGETS}
+${sensor_msgs_TARGETS}
+)
+
 install(TARGETS rrt_planner rrt_planner_star DESTINATION lib/${PROJECT_NAME})
 install(PROGRAMS scripts/intercept_node.py DESTINATION lib/${PROJECT_NAME})
 install(DIRECTORY config DESTINATION share/${PROJECT_NAME})
-
+install(PROGRAMS scripts/catch_goal_node.py DESTINATION lib/${PROJECT_NAME})
+install(TARGETS rrt_planner rrt_planner_star catch_executor DESTINATION lib/${PROJECT_NAME})
 
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)

@@ -14,11 +14,13 @@
   <depend>moveit_ros_planning</depend>
   <depend>visualization_msgs</depend>
   <depend>moveit_ros_planning_interface</depend>
-
+  <depend>sensor_msgs</depend>
+  
   <exec_depend>rclpy</exec_depend>
   <exec_depend>nav_msgs</exec_depend>
   <exec_depend>geometry_msgs</exec_depend>
   <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>moveit_msgs</exec_depend>
   
   <test_depend>ament_lint_auto</test_depend>
   <test_depend>ament_lint_common</test_depend>
