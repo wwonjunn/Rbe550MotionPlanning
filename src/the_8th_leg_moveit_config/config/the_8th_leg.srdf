@@ -12,6 +12,14 @@
         <joint name="wrist_roll_joint" value="0"/>
         <joint name="wrist_yaw_joint" value="0"/>
     </group_state>
+    <group_state name="ready" group="arm">
+        <joint name="base_yaw_joint" value="0"/>
+        <joint name="shoulder_pitch_joint" value="0.2"/>
+        <joint name="elbow_pitch_joint" value="1.45"/>
+        <joint name="wrist_pitch_joint" value="0.9"/>
+        <joint name="wrist_roll_joint" value="0"/>
+        <joint name="wrist_yaw_joint" value="0"/>
+    </group_state>
     <group_state name="goal_a" group="arm">
         <joint name="base_yaw_joint" value="1.2"/>
         <joint name="shoulder_pitch_joint" value="0.8"/>

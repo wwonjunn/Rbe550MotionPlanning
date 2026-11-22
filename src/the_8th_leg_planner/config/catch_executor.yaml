@@ -7,4 +7,4 @@ catch_executor:
     return_scale: 0.5
     return_delay: 0.5 # s to wait after the catch before heading back
     use_box: false        
-    rest_pose: home # srdf group state the arm waits in
+    rest_pose: ready # srdf group state the arm waits in
