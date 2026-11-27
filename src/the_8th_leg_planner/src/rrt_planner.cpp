@@ -155,7 +155,7 @@ int main(int argc, char** argv) {
   const auto* jmg = scene->getRobotModel()->getJointModelGroup("arm"); // const so read only
   moveit::core::RobotState state = scene->getCurrentState();
  
-  // Joint bounds from your URDF limits for the planner to select within limits
+  // Joint bounds from yURDF limits for the planner to select within limits
   std::vector<std::pair<double, double>> bounds;
   for (const auto* jm : jmg->getActiveJointModels()) { // skip world joint
     const auto& b = jm->getVariableBounds()[0]; // [0] for angle
