@@ -11,7 +11,14 @@ find_package(rclcpp REQUIRED)
 find_package(moveit_core REQUIRED)
 find_package(moveit_ros_planning REQUIRED)
 find_package(visualization_msgs REQUIRED)
+find_package(geometry_msgs REQUIRED)
+find_package(nav_msgs REQUIRED)
+find_package(interactive_markers REQUIRED)
+find_package(tf2 REQUIRED)
+find_package(tf2_ros REQUIRED)
+find_package(tf2_geometry_msgs REQUIRED)
 find_package(moveit_ros_planning_interface REQUIRED)
+find_package(ros_gz_interfaces REQUIRED)
 
 add_executable(rrt_planner src/rrt_planner.cpp)
 target_include_directories(rrt_planner PUBLIC
@@ -41,8 +48,24 @@ ${visualization_msgs_TARGETS}
 ${moveit_ros_planning_interface_TARGETS}
 )
 
+add_executable(ball_interactive src/ball_interactive.cpp)
+target_link_libraries(ball_interactive PUBLIC
+  rclcpp::rclcpp
+  interactive_markers::interactive_markers
+  geometry_msgs::geometry_msgs 
+  nav_msgs::nav_msgs
+  tf2::tf2 
+  tf2_ros::tf2_ros 
+  tf2_geometry_msgs::tf2_geometry_msgs
+  ros_gz_interfaces::ros_gz_interfaces 
+)
+
 install(TARGETS rrt_planner rrt_planner_star
 DESTINATION lib/${PROJECT_NAME})
+install(TARGETS
+  ball_interactive
+  DESTINATION lib/${PROJECT_NAME}
+)
 
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)
