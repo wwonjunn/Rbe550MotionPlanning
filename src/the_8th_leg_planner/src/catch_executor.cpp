@@ -504,10 +504,25 @@ int main(int argc, char** argv) {
   };
 
   std::map<std::string, double> rest_map;
-  jmg->getVariableDefaultPositions(restPose, rest_map);
+  if (!jmg->getVariableDefaultPositions(restPose, rest_map)) {
+    RCLCPP_ERROR(node->get_logger(), "no group_state '%s' in the SRDF, check rest_pose", restPose.c_str());
+    rclcpp::shutdown();
+    spinner.join();
+    return 1;
+  }
   Config rest;
   for (const auto& name : jmg->getActiveJointModelNames()) rest.push_back(rest_map[name]);
 
+  // start at rest, not home
+  {
+    moveit_msgs::msg::RobotTrajectory startTraj;
+    double startS {0.0};
+    if (planFromHere(rest, returnBudgetMs) && makeTraj(bestPath, returnScale, startTraj, startS)) {
+      mgi.execute(startTraj);
+    } else {
+      RCLCPP_WARN(node->get_logger(), "couldnt get to %s at startup", restPose.c_str());
+    }
+  }
   RCLCPP_INFO(node->get_logger(), "catch executor ready (catch budget %.0f ms, speed %.0f%%), waiting for /intercept/joint_goal",
               catchBudgetMs, catchScale * 100.0);
 
@@ -554,8 +569,12 @@ int main(int argc, char** argv) {
       publishTree();
     }
 
-    // go back to rest for the next throw
-    rclcpp::sleep_for(std::chrono::milliseconds(static_cast<int>(returnDelay * 1000.0)));
+    // wait for the ball, then return_delay more
+    double holdS {(g.deadline - node->now()).seconds() + returnDelay};
+    if (holdS > 0.0) {
+      rclcpp::sleep_for(std::chrono::milliseconds(static_cast<int>(holdS * 1000.0)));
+    }
+    
     if (planFromHere(rest, returnBudgetMs) && makeTraj(bestPath, returnScale, trajMsg, motionS)) {
       mgi.execute(trajMsg);
     } else {

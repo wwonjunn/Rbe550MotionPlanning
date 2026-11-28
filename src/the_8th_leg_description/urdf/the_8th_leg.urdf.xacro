@@ -144,6 +144,69 @@
         <dynamics damping="${joint_damping}" friction="0.0"/>
     </joint>
     
+    <!-- Catch cup on the end of link_7, opens along link_7's +z -->
+    <!-- visual only, no collision, so the ball drops in and catch_monitor sticks it -->
+    <xacro:property name="cupInnerRadius" value="0.045"/>  <!-- ball is 0.03, some room -->
+    <xacro:property name="cupWall"        value="0.004"/>
+    <xacro:property name="cupHeight"      value="0.05"/>
+    <xacro:property name="cupBase"        value="0.005"/>
+    <xacro:property name="cupWallR"       value="${cupInnerRadius + cupWall/2}"/>
+    <xacro:property name="cupWallWidth"   value="${2*cupWallR*tan(pi/8) + 0.002}"/> <!-- 8 sided, tiny overlap so no gaps -->
+
+    <material name="white">
+        <color rgba="0.9 0.9 0.9 1.0"/>
+    </material>
+
+    <!-- one of the 8 side panels -->
+    <xacro:macro name="cup_wall" params="angle">
+        <visual>
+            <origin xyz="${cupWallR*cos(angle)} ${cupWallR*sin(angle)} ${cupBase + cupHeight/2}" rpy="0 0 ${angle}"/>
+            <geometry>
+                <box size="${cupWall} ${cupWallWidth} ${cupHeight}"/>
+            </geometry>
+            <material name="white"/>
+        </visual>
+    </xacro:macro>
+
+    <link name="catch_cup">
+        <visual>
+            <origin xyz="0 0 ${cupBase/2}"/>
+            <geometry>
+                <cylinder radius="${cupWallR + cupWall/2}" length="${cupBase}"/>
+            </geometry>
+            <material name="white"/>
+        </visual>
+        <xacro:cup_wall angle="0"/>
+        <xacro:cup_wall angle="${pi/4}"/>
+        <xacro:cup_wall angle="${pi/2}"/>
+        <xacro:cup_wall angle="${3*pi/4}"/>
+        <xacro:cup_wall angle="${pi}"/>
+        <xacro:cup_wall angle="${5*pi/4}"/>
+        <xacro:cup_wall angle="${3*pi/2}"/>
+        <xacro:cup_wall angle="${7*pi/4}"/>
+        <inertial>
+            <origin xyz="0 0 0.02"/>
+            <mass value="0.02"/>
+            <inertia ixx="1e-5" iyy="1e-5" izz="1e-5" ixy="0" ixz="0" iyz="0"/>
+        </inertial>
+    </link>
+
+    <!-- where the ball center sits when it's in the cup -->
+    <link name="catch_point"/>
+
+    <joint name="catch_cup_joint" type="fixed">
+        <parent link="link_7"/>
+        <child link="catch_cup"/>
+        <origin xyz="0 0 ${link7_wristYawLength}"/>
+    </joint>
+
+    <joint name="catch_point_joint" type="fixed">
+        <parent link="catch_cup"/>
+        <child link="catch_point"/>
+        <origin xyz="0 0 ${cupBase + 0.03}"/> <!-- base + ball radius -->
+    </joint>
+
+
     <!-- ros2_control: interfaces per joint -->
     <xacro:macro name="joint_ifaces" params="name initial">
         <joint name="${name}">

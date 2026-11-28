@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <robot name="the_8th_leg">
     <group name="arm">
-        <chain base_link="base_link" tip_link="link_7"/>
+        <chain base_link="base_link" tip_link="catch_point"/>
     </group>
    
     <group_state name="home" group="arm">
@@ -14,9 +14,9 @@
     </group_state>
     <group_state name="ready" group="arm">
         <joint name="base_yaw_joint" value="0"/>
-        <joint name="shoulder_pitch_joint" value="0.2"/>
-        <joint name="elbow_pitch_joint" value="1.45"/>
-        <joint name="wrist_pitch_joint" value="0.9"/>
+        <joint name="shoulder_pitch_joint" value="0.14"/>
+        <joint name="elbow_pitch_joint" value="1.73"/>
+        <joint name="wrist_pitch_joint" value="-1.27"/>
         <joint name="wrist_roll_joint" value="0"/>
         <joint name="wrist_yaw_joint" value="0"/>
     </group_state>
