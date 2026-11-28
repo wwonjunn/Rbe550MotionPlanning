@@ -17,6 +17,9 @@ def generate_launch_description():
             f'/world/{world}/wrench@ros_gz_interfaces/msg/EntityWrench]gz.msgs.EntityWrench',
             f'/world/{world}/create@ros_gz_interfaces/srv/SpawnEntity',
             f'/world/{world}/remove@ros_gz_interfaces/srv/DeleteEntity',
+            f'/world/{world}/set_pose@ros_gz_interfaces/srv/SetEntityPose', 
+            '/ball/attach@std_msgs/msg/Empty]gz.msgs.Empty', # keeping for error
+            '/ball/detach@std_msgs/msg/Empty]gz.msgs.Empty', # same
         ],
         remappings=[('/model/ball/odometry', '/ball/state')],
         parameters=[{'use_sim_time': True}],

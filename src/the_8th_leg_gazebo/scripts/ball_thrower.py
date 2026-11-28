@@ -9,6 +9,7 @@ import time
 import numpy as np
 import rclpy
 from rclpy.node import Node
+from std_msgs.msg import Empty
 from ament_index_python.packages import get_package_share_directory
 from geometry_msgs.msg import Point
 from nav_msgs.msg import Odometry
@@ -37,6 +38,7 @@ class BallThrower(Node):
         self.declare_parameter('ball_mass', 0.056)
         self.declare_parameter('physics_step', 0.001)
         self.declare_parameter('push_latency', 0.02)
+        self.declare_parameter('start_delay', 8.0) # s, let the arm get to ready first
 
         prm = lambda n: self.get_parameter(n).value
         world = prm('world_name')
@@ -52,11 +54,14 @@ class BallThrower(Node):
         self.dt = prm('physics_step')
         self.latency = prm('push_latency')
         self.sdf_path = os.path.join(get_package_share_directory('the_8th_leg_gazebo'), 'models', 'ball.sdf')
+        self.last_z = None # latest ball height, for the detach check
+        self.last_z_time = 0.0
 
         # ---- ROS interfaces ----
         self.spawn_cli = self.create_client(SpawnEntity, f'/world/{world}/create')
         self.delete_cli = self.create_client(DeleteEntity, f'/world/{world}/remove')
         self.wrench_pub = self.create_publisher(EntityWrench, f'/world/{world}/wrench', 10)
+        self.detach_pub = self.create_publisher(Empty, '/ball/detach', 10)
         self.marker_pub = self.create_publisher(Marker, '/ball/target_marker', 10)
         self.create_subscription(Odometry, '/ball/state', self.on_state, 10)
 
@@ -68,6 +73,8 @@ class BallThrower(Node):
 
     def on_state(self, msg):
         # keep only position + its sim-time stamp; Gazebo's velocity field is unreliable here
+        self.last_z = msg.pose.pose.position.z
+        self.last_z_time = time.time()
         p = msg.pose.pose.position
         t = msg.header.stamp.sec + msg.header.stamp.nanosec * 1e-9
         self.samples.append((t, np.array([p.x, p.y, p.z]), time.time()))
@@ -103,6 +110,7 @@ class BallThrower(Node):
 
     def throw_loop(self):
         self.get_logger().info('waiting for Gazebo spawn/remove services...')
+        time.sleep(self.get_parameter('start_delay').value)
         self.spawn_cli.wait_for_service()
         self.delete_cli.wait_for_service()
         self.get_logger().info('services ready')
@@ -115,6 +123,7 @@ class BallThrower(Node):
 
     def throw_once(self, i):
         # remove last throw's ball 
+        self.detach_pub.publish(Empty())
         dreq = DeleteEntity.Request()
         dreq.entity.name = 'ball'
         dreq.entity.type = Entity.MODEL
@@ -144,7 +153,16 @@ class BallThrower(Node):
         if not res.success:
             self.get_logger().warning(f'throw {i}: spawn failed (Gazebo refused)')
             return
-
+        # new ball spawns stuck to the cup, keep unsticking until it actually falls
+        t0 = time.time()
+        while time.time() - t0 < 1.0:
+            self.detach_pub.publish(Empty())
+            time.sleep(0.02)
+            if (self.last_z is not None and self.last_z_time > t0
+                    and self.last_z < p0[2] - 0.002):
+                break
+        else:
+            self.get_logger().warning(f'throw {i}: ball never detached')
         st = self.fresh_state(t_spawn, near=p0)
         while st is None:
             if time.time() - t_spawn > 1.0:

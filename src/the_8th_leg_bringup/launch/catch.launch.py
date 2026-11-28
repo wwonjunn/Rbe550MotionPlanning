@@ -32,5 +32,9 @@ def generate_launch_description():
                     parameters=[moveit_config.to_dict(),
                                 os.path.join(planner_share, 'config', 'catch_executor.yaml')],
                     output='screen')
-
-    return LaunchDescription([ball, intercept, catch_goal, executor])
+    
+    # did it catch
+    monitor = Node(package='the_8th_leg_planner', executable='catch_monitor.py',
+                   parameters=[{'use_sim_time': True}],
+                   output='screen')
+    return LaunchDescription([ball, intercept, catch_goal, executor, monitor])

@@ -14,9 +14,9 @@
     </group_state>
     <group_state name="ready" group="arm">
         <joint name="base_yaw_joint" value="0"/>
-        <joint name="shoulder_pitch_joint" value="0.14"/>
-        <joint name="elbow_pitch_joint" value="1.73"/>
-        <joint name="wrist_pitch_joint" value="-1.27"/>
+        <joint name="shoulder_pitch_joint" value="0.01"/>
+        <joint name="elbow_pitch_joint" value="1.78"/>
+        <joint name="wrist_pitch_joint" value="-1.20"/>
         <joint name="wrist_roll_joint" value="0"/>
         <joint name="wrist_yaw_joint" value="0"/>
     </group_state>

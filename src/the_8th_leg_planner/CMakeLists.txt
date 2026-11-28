@@ -80,6 +80,7 @@ ${sensor_msgs_TARGETS}
 
 install(TARGETS rrt_planner rrt_planner_star DESTINATION lib/${PROJECT_NAME})
 install(PROGRAMS scripts/intercept_node.py DESTINATION lib/${PROJECT_NAME})
+install(PROGRAMS scripts/catch_monitor.py DESTINATION lib/${PROJECT_NAME})
 install(DIRECTORY config DESTINATION share/${PROJECT_NAME})
 install(PROGRAMS scripts/catch_goal_node.py DESTINATION lib/${PROJECT_NAME})
 install(TARGETS rrt_planner rrt_planner_star catch_executor DESTINATION lib/${PROJECT_NAME})
