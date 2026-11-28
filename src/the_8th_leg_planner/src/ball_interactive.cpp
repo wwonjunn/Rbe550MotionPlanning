@@ -1,6 +1,7 @@
 #include <memory>
 #include <vector>
 #include <chrono>
+#include <format>
 #include <rclcpp/rclcpp.hpp>
 #include <geometry_msgs/msg/twist.hpp>
 #include <geometry_msgs/msg/pose_stamped.hpp>
@@ -216,13 +217,13 @@ class BallInteractive : public rclcpp::Node {
 
         // check if gazebo bridge clients are availaible/ready
         if(!setPoseClient->service_is_ready()) {
-            RCLCPP_WARN(this->get_logger(), "/world/empty/set_pose service not ready!");
+            RCLCPP_WARN(this->get_logger(), "/world/catch_world/set_pose service not ready!");
             return;
         } else if(!deleteClient->service_is_ready()) {
-            RCLCPP_WARN(this->get_logger(), "world/empty/delete service not ready!");
+            RCLCPP_WARN(this->get_logger(), "world/catch_world/delete service not ready!");
             return; 
         } else if(!spawnClient->service_is_ready()) {
-            RCLCPP_WARN(this->get_logger(), "world/empty/remove service not ready!");
+            RCLCPP_WARN(this->get_logger(), "world/catch_world/remove service not ready!");
             return;
         // toggle snapping ball to marker with static model
         } else if(menuHandler->getCheckState(MenuIds::get().snapTo, currState)) {
@@ -585,7 +586,7 @@ class BallInteractive : public rclcpp::Node {
             "/projectile_preview", 10);
         // ball wrench/impulse publisher 
         ballWrenchPub_ = this->create_publisher<ros_gz_interfaces::msg::EntityWrench>(
-            "/world/empty/wrench", 10);
+            "/world/catch_world/wrench", 10);
         // ball odometry subscriber
         ballOdomSub_ = this->create_subscription<nav_msgs::msg::Odometry>(
             "/model/target_ball/odometry", 10, 
@@ -597,13 +598,13 @@ class BallInteractive : public rclcpp::Node {
             this->get_node_logging_interface(), this->get_node_topics_interface(), this->get_node_services_interface());
         // gazebo bridge client for setting model pose 
         setPoseClient = this->create_client<ros_gz_interfaces::srv::SetEntityPose>(
-            "/world/empty/set_pose");
+            "/world/catch_world/set_pose");
         // gazebo bridge client for spawning model
         spawnClient = this->create_client<ros_gz_interfaces::srv::SpawnEntity>(
-            "/world/empty/create");
+            "/world/catch_world/create");
         // gazebo bridge client for deleting model 
         deleteClient = this->create_client<ros_gz_interfaces::srv::DeleteEntity>(
-            "/world/empty/remove");
+            "/world/catch_world/remove");
 
         // spawn handler control loop
         spawnTimer = this->create_wall_timer(10ms, 

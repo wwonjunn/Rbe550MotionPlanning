@@ -1,6 +1,6 @@
 <?xml version="1.0" ?>
 <sdf version="1.6">
-  <model name="target_ball">
+  <model name="ball">
     <static>false</static>
     <link name="ball_link">
     
