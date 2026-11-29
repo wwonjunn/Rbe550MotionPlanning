@@ -1,10 +1,13 @@
 catch_executor:
   ros__parameters:
     use_sim_time: true
-    catch_budget_ms: 300.0 # rrt* time when racing the ball
+    catch_budget_ms: 100.0 
+    first_solution: true
+    use_shortcut: true
     return_budget_ms: 300.0 # going back to rest, no rush
     catch_scale: 1.0 # 1.0 = full joint_limits.yaml speed
     return_scale: 1.0
     return_delay: 0.5 # s to wait after the catch before heading back
     use_box: true
     rest_pose: ready # srdf group state the arm waits in
+    rod_padding: 0.0

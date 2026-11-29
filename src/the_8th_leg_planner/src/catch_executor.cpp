@@ -156,6 +156,8 @@ int main(int argc, char** argv) {
   const double returnDelay {node->get_parameter_or("return_delay", 0.5)}; // s to wait after the catch before going back
   const bool useBox {node->get_parameter_or("use_box", false)}; // box isnt in gazebo, off for catching
   const std::string restPose {node->get_parameter_or<std::string>("rest_pose", "home")};
+  const bool firstSolution {node->get_parameter_or("first_solution", true)}; // catch: stop rrt* at the first path
+  const bool useShortcut {node->get_parameter_or("use_shortcut", true)}; // clean the path up before timing it
 
   // --- MoveIt planning scene: robot model, current state, the box ---
   auto psm = std::make_shared<planning_scene_monitor::PlanningSceneMonitor>(node, "robot_description");
@@ -183,7 +185,8 @@ int main(int argc, char** argv) {
       rod.id = (side > 0) ? "rod_a" : "rod_b";
       shape_msgs::msg::SolidPrimitive prim;
       prim.type = shape_msgs::msg::SolidPrimitive::BOX;
-      prim.dimensions = {0.086, 0.086, 0.795}; // hangs from 1.3 m down to 0.505 m
+      const double pad {node->get_parameter_or("rod_padding", 0.02)}; // planner keeps this much clearance
+      prim.dimensions = {0.086 + 2 * pad, 0.086 + 2 * pad, 0.795 + 2 * pad};
       geometry_msgs::msg::Pose pose;
       pose.position.x = side * 0.048; // 0.12 m from the axis, at 66 and 246 deg
       pose.position.y = side * 0.111;
@@ -340,6 +343,7 @@ int main(int argc, char** argv) {
   const int maxIter {50000}; // Safety check for Timer error
   const double radius {1.50}; // 1.5x stepsize
   double timeBudgetMs {2000.0}; // max time for RRT*
+  bool stopAtFirst {false};
 
   // Only once for RVIZ
   std::vector<Config> bestPath {};
@@ -388,6 +392,7 @@ int main(int argc, char** argv) {
         goalTimes.push_back(elapsedMs);
         goalCosts.push_back(tree.back().cost);
         reached = true;
+        if (stopAtFirst) {break;}
       }
     }
 
@@ -445,6 +450,20 @@ int main(int argc, char** argv) {
             firstMs, firstCost, goalNodes.size()};
   };
 
+  // shortcut, take 2 random waypoints, if the straight line between them is clear, drop everything in between
+  auto shortcut = [&](std::vector<Config>& path, int tries) {
+    for (int t {0}; t < tries; t++) {
+      if (path.size() < 3) {break;} // just start + goal left
+      std::uniform_int_distribution<size_t> pick(0, path.size() - 1);
+      size_t a {pick(rng)};
+      size_t b {pick(rng)};
+      if (a > b) {std::swap(a, b);}
+      if (b - a < 2) {continue;} // neighbors, nothing in between to drop
+      if (edgeValid(path[b], path[a], checkRes)) {
+        path.erase(path.begin() + a + 1, path.begin() + b);
+      }
+    }
+  };
   // CATCH LOOP
   // /intercept/joint_goal comes in on the spin thread, gets parked in `pending`,
   // main thread picks it up, plans, executes, goes back to rest, repeat
@@ -504,12 +523,17 @@ int main(int argc, char** argv) {
 
   // plan from wherever the arm is right now to target with a time budget
   unsigned seedCount {1};
-  auto planFromHere = [&](const Config& target, double budgetMs) -> bool {
+  size_t rawWaypoints {0}; // before shortcut, for the log
+  auto planFromHere = [&](const Config& target, double budgetMs, bool firstOnly = false) -> bool {
     psm->getStateMonitor()->getCurrentState()->copyJointGroupPositions(jmg, start);
     goal = target;
     timeBudgetMs = budgetMs;
+    stopAtFirst = firstOnly;
     RunResult r {runRRT(seedCount++)};
-    return r.success && !bestPath.empty();
+    if (!r.success || bestPath.empty()) return false;
+    rawWaypoints = bestPath.size();
+    if (useShortcut) shortcut(bestPath, 30); // cap number
+    return true;
   };
 
   std::map<std::string, double> rest_map;
@@ -550,7 +574,7 @@ int main(int argc, char** argv) {
     RCLCPP_DEBUG(node->get_logger(), "---- new catch, %.0f ms until the ball gets there", leadMs);
 
     auto tPlan = std::chrono::steady_clock::now();
-    bool planned {planFromHere(g.q, catchBudgetMs)};
+    bool planned {planFromHere(g.q, catchBudgetMs, firstSolution)};
     double planMs {std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - tPlan).count()};
 
     moveit_msgs::msg::RobotTrajectory trajMsg;
@@ -562,8 +586,8 @@ int main(int argc, char** argv) {
     } else {
       // positive slack = early (fine), negative = late (miss)
       double leftMs {(g.deadline - node->now()).seconds() * 1000.0};
-      RCLCPP_INFO(node->get_logger(), "lead %.0f ms | planned in %.0f ms, %zu waypoints | motion %.0f ms -> expect %s by %.0f ms",
-                  leadMs, planMs, bestPath.size(), motionS * 1000.0,
+      RCLCPP_INFO(node->get_logger(), "lead %.0f ms | planned in %.0f ms, %zu -> %zu waypoints | motion %.0f ms -> expect %s by %.0f ms",
+                  leadMs, planMs, rawWaypoints, bestPath.size(), motionS * 1000.0,
                   (leftMs >= motionS * 1000.0) ? "EARLY" : "LATE", std::abs(leftMs - motionS * 1000.0));
 
       bool done {mgi.execute(trajMsg) == moveit::core::MoveItErrorCode::SUCCESS};
