@@ -3,12 +3,15 @@ from launch.actions import RegisterEventHandler
 from launch.event_handlers import OnProcessIO
 from launch.actions import IncludeLaunchDescription, RegisterEventHandler, ExecuteProcess
 from launch.launch_description_sources import PythonLaunchDescriptionSource
+from launch.actions import DeclareLaunchArgument
+from launch.conditions import IfCondition
+from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 from moveit_configs_utils import MoveItConfigsBuilder
 import os
 from ament_index_python.packages import get_package_share_directory
 
-# Call with: QT_QPA_PLATFORM=xcb ros2 launch the_8th_leg_bringup moveit_sim.launch.py
+# Macbook grpahic issue: Call with: QT_QPA_PLATFORM=xcb ros2 launch the_8th_leg_bringup moveit_sim.launch.py
 def generate_launch_description():
 
     bringup_dir = get_package_share_directory('the_8th_leg_bringup')
@@ -59,7 +62,8 @@ def generate_launch_description():
              'primitives: [{type: 1, dimensions: [0.1, 0.1, 0.3]}], '
              'primitive_poses: [{position: {x: 0.31, y: 0.21, z: 0.25}, orientation: {w: 1.0}}], '
              'operation: 0}]}}'],
-        output='screen'
+        output='screen',
+        condition=IfCondition(LaunchConfiguration('obstacle_box')),
     )
 
     def start_rviz_when_ready(event):
@@ -67,6 +71,7 @@ def generate_launch_description():
             return [rviz, add_box]
         
     return LaunchDescription([
+    DeclareLaunchArgument('obstacle_box', default_value='true'), # D7 box, false for catching
     sim,
     move_group,
     RegisterEventHandler(

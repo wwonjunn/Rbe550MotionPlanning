@@ -130,9 +130,11 @@ class BallThrower(Node):
         self.call(self.delete_cli, dreq)
         time.sleep(0.2)
 
-        # random throw
-        p0 = np.array([self.rng.uniform(lo, hi) for lo, hi in zip(self.spawn_min, self.spawn_max)])
-        target = self.random_target()
+        # spawn anywhere on a ring around the arm, aim at the side facing the thrower
+        th = self.rng.uniform(0.0, 2.0 * np.pi)
+        R = self.rng.uniform(4.0, 5.0)
+        p0 = np.array([R * np.cos(th), R * np.sin(th), self.rng.uniform(1.2, 1.6)])
+        target = np.array([0.33 * np.cos(th), 0.33 * np.sin(th), 0.45]) + self.random_target() - self.target_center
         T = self.rng.uniform(self.t_min, self.t_max)
 
         # spawn the ball at rest at p0
@@ -194,7 +196,7 @@ class BallThrower(Node):
         time.sleep(0.15)
         st = self.fresh_state(t_push)
         if st is not None:
-            self.get_logger().info(f'throw {i}: measured v {np.round(st[1], 2)} '
+            self.get_logger().debug(f'throw {i}: measured v {np.round(st[1], 2)} '
                                    f'(vx, vy should match v_cmd; vz ~ v_cmd_z - 1.5)')
     def publish_markers(self, target, p, v, T):
         tgt = Marker()

@@ -1,4 +1,6 @@
 # MoveIt uses this configuration for controller management
+trajectory_execution:
+  allowed_start_tolerance: 0.1 # tracking lags more at 3 rad/s
 
 moveit_controller_manager: moveit_simple_controller_manager/MoveItSimpleControllerManager
 

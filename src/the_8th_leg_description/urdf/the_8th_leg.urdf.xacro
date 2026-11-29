@@ -22,7 +22,7 @@
     <xacro:property name="simplifiedMass" value="1"/>
 
     <xacro:property name="joint_effort"   value="50.0"/>
-    <xacro:property name="joint_velocity" value="1.0"/>
+    <xacro:property name="joint_velocity" value="3.0"/>
     <xacro:property name="joint_damping"  value="0.5"/>
 
 

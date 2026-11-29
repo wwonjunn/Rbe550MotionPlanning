@@ -9,6 +9,9 @@
 #include <cstdlib>
 
 #include <rclcpp/rclcpp.hpp>
+#include <moveit/planning_interface/planning_interface.hpp>
+#include <moveit/planning_scene_interface/planning_scene_interface.hpp>
+#include <moveit/planning_scene_interface/planning_scene_interface.hpp>
 #include <moveit/planning_scene_monitor/planning_scene_monitor.hpp>
 #include <moveit/planning_scene/planning_scene.hpp>
 #include <moveit/robot_state/robot_state.hpp>
@@ -159,7 +162,7 @@ int main(int argc, char** argv) {
   psm->startSceneMonitor();
   psm->startStateMonitor();
   bool sceneOk = psm->requestPlanningSceneState();
-  RCLCPP_INFO(node->get_logger(), "scene request ok? %d", sceneOk);
+  RCLCPP_DEBUG(node->get_logger(), "scene request ok? %d", sceneOk);
   psm->getStateMonitor()->waitForCompleteState("arm", 5.0);
 
   // Freeze a private copy of the scene for this planning run
@@ -170,22 +173,28 @@ int main(int argc, char** argv) {
   }
 
   if (useBox) {
-    // Baseline obstacle: same box (0.1 x 0.1 x 0.3 at 0.31, 0.21, 0.25)
-    moveit_msgs::msg::CollisionObject box;
-    box.header.frame_id = "world";
-    box.id = "box1";
-    shape_msgs::msg::SolidPrimitive prim;
-    prim.type = shape_msgs::msg::SolidPrimitive::BOX;
-    prim.dimensions = {0.1, 0.1, 0.3};
-    geometry_msgs::msg::Pose pose;
-    pose.position.x = 0.31;
-    pose.position.y = 0.21;
-    pose.position.z = 0.25;
-    pose.orientation.w = 1.0;
-    box.primitives.push_back(prim);
-    box.primitive_poses.push_back(pose);
-    box.operation = moveit_msgs::msg::CollisionObject::ADD;
-    scene->processCollisionObjectMsg(box);
+    // two short pillars beside the arm, turning toward side throws has to go over them
+    moveit::planning_interface::PlanningSceneInterface psi;
+    scene->removeAllCollisionObjects();
+    psi.removeCollisionObjects({"box1"});
+    for (int side : {1, -1}) {
+      moveit_msgs::msg::CollisionObject rod;
+      rod.header.frame_id = "world";
+      rod.id = (side > 0) ? "rod_a" : "rod_b";
+      shape_msgs::msg::SolidPrimitive prim;
+      prim.type = shape_msgs::msg::SolidPrimitive::BOX;
+      prim.dimensions = {0.086, 0.086, 0.795}; // hangs from 1.3 m down to 0.505 m
+      geometry_msgs::msg::Pose pose;
+      pose.position.x = side * 0.048; // 0.12 m from the axis, at 66 and 246 deg
+      pose.position.y = side * 0.111;
+      pose.position.z = 0.9025;
+      pose.orientation.w = 1.0;
+      rod.primitives.push_back(prim);
+      rod.primitive_poses.push_back(pose);
+      rod.operation = moveit_msgs::msg::CollisionObject::ADD;
+      scene->processCollisionObjectMsg(rod); // rrt* checks against this
+      psi.applyCollisionObject(rod); // move_group too, so IK and rviz see it
+    }
   }
 
   const auto* jmg = scene->getRobotModel()->getJointModelGroup("arm"); // const so read only
@@ -230,11 +239,11 @@ int main(int argc, char** argv) {
   };
 
   // Sanity check comments
-  RCLCPP_INFO(node->get_logger(), "start = %s", str(start).c_str());
-  RCLCPP_INFO(node->get_logger(), "goal  = %s", str(goal).c_str());
+  RCLCPP_DEBUG(node->get_logger(), "start = %s", str(start).c_str());
+  RCLCPP_DEBUG(node->get_logger(), "goal  = %s", str(goal).c_str());
   for (size_t i = 0; i < bounds.size(); ++i)
-  RCLCPP_INFO(node->get_logger(), "joint %zu bounds: [%f, %f]", i, bounds[i].first, bounds[i].second);
-  RCLCPP_INFO(node->get_logger(), "start valid? %d   goal valid? %d", isValid(start), isValid(goal));
+  RCLCPP_DEBUG(node->get_logger(), "joint %zu bounds: [%f, %f]", i, bounds[i].first, bounds[i].second);
+  RCLCPP_DEBUG(node->get_logger(), "start valid? %d   goal valid? %d", isValid(start), isValid(goal));
   RCLCPP_INFO(node->get_logger(), "obstacles in scene: %zu", scene->getWorld()->size());
   // Fixed seed -> identical runs for now
   std::mt19937 rng(42);
@@ -267,7 +276,7 @@ int main(int argc, char** argv) {
   };
 
   tree.push_back({start, -1, 0.0, fk(start)});
-  RCLCPP_INFO(node->get_logger(), "Start and goal loaded. Planning...");
+  RCLCPP_DEBUG(node->get_logger(), "Start and goal loaded. Planning...");
 
   // RRT LOGIC ======================================
   // Functions that need Moveit
@@ -389,7 +398,7 @@ int main(int argc, char** argv) {
     double firstMs {};
     double firstCost {};
     if (!reached) {
-      RCLCPP_INFO(node->get_logger(), "No path found within time budget");
+      RCLCPP_DEBUG(node->get_logger(), "No path found within time budget");
     } else {
       std::vector<Config> goalPath {};
       firstMs = goalTimes[0];
@@ -420,15 +429,15 @@ int main(int argc, char** argv) {
         }
       }
       // print to compare first goal found with best
-      RCLCPP_INFO(node->get_logger(), "First goal time & cost: %.3f %.3f",
+      RCLCPP_DEBUG(node->get_logger(), "First goal time & cost: %.3f %.3f",
                   goalTimes[0] , goalCosts[0]);
-      RCLCPP_INFO(node->get_logger(), "Best path cost: %.3f rad (%zu goal nodes)",
+      RCLCPP_DEBUG(node->get_logger(), "Best path cost: %.3f rad (%zu goal nodes)",
                   bestCost, goalNodes.size());
 
       waypointsUsed = goalPath.size();
-      RCLCPP_INFO(node->get_logger(), "path has %zu waypoints", goalPath.size());
-      RCLCPP_INFO(node->get_logger(), "first = %s", str(goalPath.front()).c_str());
-      RCLCPP_INFO(node->get_logger(), "last  = %s", str(goalPath.back()).c_str());
+      RCLCPP_DEBUG(node->get_logger(), "path has %zu waypoints", goalPath.size());
+      RCLCPP_DEBUG(node->get_logger(), "first = %s", str(goalPath.front()).c_str());
+      RCLCPP_DEBUG(node->get_logger(), "last  = %s", str(goalPath.back()).c_str());
 
       bestPath = goalPath;
     }
@@ -538,7 +547,7 @@ int main(int argc, char** argv) {
     }
 
     double leadMs {(g.deadline - node->now()).seconds() * 1000.0};
-    RCLCPP_INFO(node->get_logger(), "---- new catch, %.0f ms until the ball gets there", leadMs);
+    RCLCPP_DEBUG(node->get_logger(), "---- new catch, %.0f ms until the ball gets there", leadMs);
 
     auto tPlan = std::chrono::steady_clock::now();
     bool planned {planFromHere(g.q, catchBudgetMs)};
@@ -553,9 +562,9 @@ int main(int argc, char** argv) {
     } else {
       // positive slack = early (fine), negative = late (miss)
       double leftMs {(g.deadline - node->now()).seconds() * 1000.0};
-      RCLCPP_INFO(node->get_logger(), "planned in %.0f ms, motion takes %.0f ms, %.0f ms left -> expect %s by %.0f ms",
-                  planMs, motionS * 1000.0, leftMs, (leftMs >= motionS * 1000.0) ? "EARLY" : "LATE",
-                  std::abs(leftMs - motionS * 1000.0));
+      RCLCPP_INFO(node->get_logger(), "lead %.0f ms | planned in %.0f ms, %zu waypoints | motion %.0f ms -> expect %s by %.0f ms",
+                  leadMs, planMs, bestPath.size(), motionS * 1000.0,
+                  (leftMs >= motionS * 1000.0) ? "EARLY" : "LATE", std::abs(leftMs - motionS * 1000.0));
 
       bool done {mgi.execute(trajMsg) == moveit::core::MoveItErrorCode::SUCCESS};
 
@@ -574,7 +583,7 @@ int main(int argc, char** argv) {
     if (holdS > 0.0) {
       rclcpp::sleep_for(std::chrono::milliseconds(static_cast<int>(holdS * 1000.0)));
     }
-    
+
     if (planFromHere(rest, returnBudgetMs) && makeTraj(bestPath, returnScale, trajMsg, motionS)) {
       mgi.execute(trajMsg);
     } else {

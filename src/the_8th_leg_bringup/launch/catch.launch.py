@@ -29,6 +29,7 @@ def generate_launch_description():
 
     # rrt* 
     executor = Node(package='the_8th_leg_planner', executable='catch_executor',
+        arguments=['--ros-args', '--log-level', 'warn', '--log-level', 'catch_executor:=info'],
                     parameters=[moveit_config.to_dict(),
                                 os.path.join(planner_share, 'config', 'catch_executor.yaml')],
                     output='screen')

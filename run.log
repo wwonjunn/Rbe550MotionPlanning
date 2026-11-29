@@ -1,0 +1,216 @@
+[INFO] [launch]: All log files can be found below /home/juneeth/.ros/log/2026-11-28-20-46-37-899480-juneeth-Apple-Virtualization-Generic-Platform-352854
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [parameter_bridge-1]: process started with pid [352878]
+[INFO] [ball_thrower.py-2]: process started with pid [352879]
+[INFO] [intercept_node.py-3]: process started with pid [352880]
+[INFO] [catch_goal_node.py-4]: process started with pid [352881]
+[INFO] [catch_executor-5]: process started with pid [352882]
+[INFO] [catch_monitor.py-6]: process started with pid [352883]
+[parameter_bridge-1] [37;1m2026-11-28 20:46:38.051 [31;1m[[37;1mRTPS_TRANSPORT_SHM[31;1m Error] [37mFailed init_port fastdds_port7001: open_and_lock_file failed[34;1m -> Function [36mopen_port_internal[m
+[catch_executor-5] [37;1m2026-11-28 20:46:38.055 [31;1m[[37;1mRTPS_TRANSPORT_SHM[31;1m Error] [37mFailed init_port fastdds_port7001: open_and_lock_file failed[34;1m -> Function [36mopen_port_internal[m
+[parameter_bridge-1] [INFO] [1795916798.073359844] [ball_bridge]: Creating GZ->ROS Bridge: [/model/ball/odometry (gz.msgs.Odometry) -> /model/ball/odometry (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-1] [INFO] [1795916798.076699181] [ball_bridge]: Creating ROS->GZ Bridge: [/world/catch_world/wrench (ros_gz_interfaces/msg/EntityWrench) -> /world/catch_world/wrench (gz.msgs.EntityWrench)] (Lazy 0)
+[parameter_bridge-1] [INFO] [1795916798.079661475] [ball_bridge]: Creating ROS->GZ service bridge [/world/catch_world/create (ros_gz_interfaces/srv/SpawnEntity -> /)]
+[catch_executor-5] [INFO] [1795916798.080069601] [moveit_3654522228.moveit.ros.rdf_loader]: Loaded robot model in 0 seconds
+[catch_executor-5] [INFO] [1795916798.080161101] [moveit_3654522228.moveit.core.robot_model]: Loading robot model 'the_8th_leg'...
+[catch_executor-5] [INFO] [1795916798.080169184] [moveit_3654522228.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[catch_executor-5] [WARN] [1795916798.080205143] [moveit_3654522228.moveit.core.robot_model]: Link catch_cup has visual geometry but no collision geometry. Collision geometry will be left empty. Fix your URDF file by explicitly specifying collision geometry.
+[catch_executor-5] [INFO] [1795916798.082113811] [moveit_3654522228.moveit.kinematics.kdl_kinematics_plugin]: Joint weights for group 'arm': 1 1 1 1 1 1
+[parameter_bridge-1] [INFO] [1795916798.084578397] [ball_bridge]: Creating ROS->GZ service bridge [/world/catch_world/remove (ros_gz_interfaces/srv/DeleteEntity -> /)]
+[parameter_bridge-1] [INFO] [1795916798.084857397] [ball_bridge]: Creating ROS->GZ service bridge [/world/catch_world/set_pose (ros_gz_interfaces/srv/SetEntityPose -> /)]
+[parameter_bridge-1] [INFO] [1795916798.084999522] [ball_bridge]: Creating ROS->GZ Bridge: [/ball/attach (std_msgs/msg/Empty) -> /ball/attach (gz.msgs.Empty)] (Lazy 0)
+[catch_executor-5] [INFO] [1795916798.101614331] [moveit_3654522228.moveit.ros.planning_scene_monitor]: Publishing maintained planning scene on 'monitored_planning_scene'
+[catch_executor-5] [INFO] [1795916798.101758831] [moveit_3654522228.moveit.ros.planning_scene_monitor]: Starting planning scene monitor
+[catch_executor-5] [INFO] [1795916798.102771624] [moveit_3654522228.moveit.ros.planning_scene_monitor]: Listening to '/planning_scene'
+[catch_executor-5] [INFO] [1795916798.103618124] [moveit_3654522228.moveit.ros.current_state_monitor]: Listening to joint states on topic 'joint_states'
+[catch_executor-5] [INFO] [1795916798.104399917] [moveit_3654522228.moveit.ros.planning_scene_monitor]: Listening to '/attached_collision_object' for attached collision objects
+[parameter_bridge-1] [INFO] [1795916798.194557466] [ball_bridge]: Creating ROS->GZ Bridge: [/ball/detach (std_msgs/msg/Empty) -> /ball/detach (gz.msgs.Empty)] (Lazy 0)
+[catch_executor-5] [INFO] [1795916798.244795308] [catch_executor]: scene request ok? 1
+[intercept_node.py-3] [37;1m2026-11-28 20:46:38.269 [31;1m[[37;1mRTPS_TRANSPORT_SHM[31;1m Error] [37mFailed init_port fastdds_port7001: open_and_lock_file failed[34;1m -> Function [36mopen_port_internal[m
+[ball_thrower.py-2] [37;1m2026-11-28 20:46:38.364 [31;1m[[37;1mRTPS_TRANSPORT_SHM[31;1m Error] [37mFailed init_port fastdds_port7001: open_and_lock_file failed[34;1m -> Function [36mopen_port_internal[m
+[catch_monitor.py-6] [37;1m2026-11-28 20:46:38.369 [31;1m[[37;1mRTPS_TRANSPORT_SHM[31;1m Error] [37mFailed init_port fastdds_port7001: open_and_lock_file failed[34;1m -> Function [36mopen_port_internal[m
+[catch_goal_node.py-4] [37;1m2026-11-28 20:46:38.416 [31;1m[[37;1mRTPS_TRANSPORT_SHM[31;1m Error] [37mFailed init_port fastdds_port7001: open_and_lock_file failed[34;1m -> Function [36mopen_port_internal[m
+[catch_monitor.py-6] [WARN] [1795916798.431424453] [catch_monitor]: no tf for catch_point yet
+[ball_thrower.py-2] [INFO] [1795916798.472258535] [ball_thrower]: waiting for Gazebo spawn/remove services...
+[catch_monitor.py-6] [WARN] [1795916800.438672793] [catch_monitor]: no tf for catch_point yet
+[catch_monitor.py-6] [WARN] [1795916802.442615913] [catch_monitor]: no tf for catch_point yet
+[catch_executor-5] [WARN] [1795916803.413217376] [planning_scene_interface_220772083997040.moveit.moveit.core.planning_scene]: Tried to remove world object 'box1', but it does not exist in this scene.
+[catch_executor-5] [INFO] [1795916803.446531117] [catch_executor]: start = [0.000000 0.400000 1.000000 0.600000 0.000000 0.000000 ]
+[catch_executor-5] [INFO] [1795916803.446563617] [catch_executor]: goal  = [1.200000 0.800000 0.600000 0.400000 0.000000 0.000000 ]
+[catch_executor-5] [INFO] [1795916803.446566450] [catch_executor]: joint 0 bounds: [-3.141593, 3.141593]
+[catch_executor-5] [INFO] [1795916803.446569242] [catch_executor]: joint 1 bounds: [-1.884956, 1.989675]
+[catch_executor-5] [INFO] [1795916803.446571200] [catch_executor]: joint 2 bounds: [-0.575959, 2.617994]
+[catch_executor-5] [INFO] [1795916803.446573075] [catch_executor]: joint 3 bounds: [-1.745329, 2.146755]
+[catch_executor-5] [INFO] [1795916803.446574825] [catch_executor]: joint 4 bounds: [-3.141593, 3.141593]
+[catch_executor-5] [INFO] [1795916803.446576492] [catch_executor]: joint 5 bounds: [-1.570796, 1.570796]
+[catch_executor-5] [INFO] [1795916803.446681784] [catch_executor]: start valid? 1   goal valid? 1
+[catch_executor-5] [INFO] [1795916803.446685534] [catch_executor]: obstacles in scene: 2
+[catch_executor-5] [INFO] [1795916803.453123082] [catch_executor]: Start and goal loaded. Planning...
+[catch_executor-5] [INFO] [1795916803.454556792] [planning_scene_interface_220772083997040.moveit.moveit.ros.rdf_loader]: Loaded robot model in 0 seconds
+[catch_executor-5] [INFO] [1795916803.454734042] [planning_scene_interface_220772083997040.moveit.moveit.core.robot_model]: Loading robot model 'the_8th_leg'...
+[catch_executor-5] [INFO] [1795916803.454860750] [planning_scene_interface_220772083997040.moveit.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[catch_executor-5] [WARN] [1795916803.454979667] [planning_scene_interface_220772083997040.moveit.moveit.core.robot_model]: Link catch_cup has visual geometry but no collision geometry. Collision geometry will be left empty. Fix your URDF file by explicitly specifying collision geometry.
+[catch_executor-5] [INFO] [1795916803.455850043] [planning_scene_interface_220772083997040.moveit.moveit.kinematics.kdl_kinematics_plugin]: Joint weights for group 'arm': 1 1 1 1 1 1
+[catch_executor-5] [INFO] [1795916803.485052655] [planning_scene_interface_220772083997040.moveit.moveit.ros.move_group_interface]: Ready to take commands for planning group arm.
+[catch_executor-5] [INFO] [1795916803.786621496] [catch_executor]: No path found within time budget
+[catch_executor-5] [WARN] [1795916803.786666412] [catch_executor]: couldnt get to ready at startup
+[catch_executor-5] [INFO] [1795916803.786669871] [catch_executor]: catch executor ready (catch budget 40 ms, speed 100%), waiting for /intercept/joint_goal
+[catch_monitor.py-6] [WARN] [1795916804.443452520] [catch_monitor]: no tf for catch_point yet
+[catch_monitor.py-6] [WARN] [1795916806.444027535] [catch_monitor]: no tf for catch_point yet
+[ball_thrower.py-2] [INFO] [1795916806.474298440] [ball_thrower]: services ready
+[parameter_bridge-1] [INFO] [1795916806.474604023] [ball_bridge]: Passing message from ROS std_msgs/msg/Empty to Gazebo gz.msgs.Empty (showing msg only once per type)
+[parameter_bridge-1] [INFO] [1795916806.836679713] [ball_bridge]: Passing message from ROS ros_gz_interfaces/msg/EntityWrench to Gazebo gz.msgs.EntityWrench (showing msg only once per type)
+[ball_thrower.py-2] [INFO] [1795916806.841673093] [ball_thrower]: throw 0: from [3.22 3.62 1.51] -> target [0.18 0.25 0.44] in 1.40 s, v_cmd [-2.18 -2.42  6.09]  (v before push [ 0.   0.  -0.2])
+[intercept_node.py-3] [INFO] [1795916806.849448225] [intercept_node]: INTERCEPT: catch at [0.114 0.172 0.42 ] in 1.42 s (0.37 m from shoulder)
+[catch_executor-5] [INFO] [1795916806.855521231] [catch_executor]: ---- new catch, 1412 ms until the ball gets there
+[catch_goal_node.py-4] [INFO] [1795916806.867182618] [catch_goal_node]: IK ok (4 ms): (0.114, 0.172, 0.420) cup 23 deg from up, ball comes in at 23 -> [0.99, -0.27, 2.02, -1.35, 0.00, 0.00]
+[catch_executor-5] [INFO] [1795916806.895620021] [catch_executor]: First goal time & cost: 8.764 3.226
+[catch_executor-5] [INFO] [1795916806.895679604] [catch_executor]: Best path cost: 3.238 rad (2 goal nodes)
+[catch_executor-5] [INFO] [1795916806.895682854] [catch_executor]: path has 5 waypoints
+[catch_executor-5] [INFO] [1795916806.896037813] [catch_executor]: first = [0.000000 0.000000 0.000000 0.000000 0.000000 0.000000 ]
+[catch_executor-5] [INFO] [1795916806.896046479] [catch_executor]: last  = [0.987523 -0.273954 2.019019 -1.351443 0.000000 0.000000 ]
+[catch_executor-5] [INFO] [1795916806.896414688] [catch_executor]: planned in 40 ms, motion takes 1488 ms, 1379 ms left -> expect LATE by 109 ms
+[ball_thrower.py-2] [INFO] [1795916806.993475534] [ball_thrower]: throw 0: measured v [-2.18 -2.42  4.91] (vx, vy should match v_cmd; vz ~ v_cmd_z - 1.5)
+[catch_monitor.py-6] [WARN] [1795916808.449993754] [catch_monitor]: no tf for catch_point yet
+[intercept_node.py-3] [INFO] [1795916808.526175537] [intercept_node]: prediction check: ball was 0.0 cm from the predicted point
+[intercept_node.py-3] [INFO] [1795916808.593415561] [intercept_node]: ball landed -> ready for next throw
+[catch_monitor.py-6] [WARN] [1795916810.450094083] [catch_monitor]: no tf for catch_point yet
+[catch_monitor.py-6] [WARN] [1795916812.451537446] [catch_monitor]: no tf for catch_point yet
+[ball_thrower.py-2] [INFO] [1795916813.259995313] [ball_thrower]: throw 1: from [ 0.99 -3.97  1.21] -> target [ 0.13 -0.33  0.49] in 1.20 s, v_cmd [-0.71  3.03  5.3 ]  (v before push [ 0.    0.   -0.24])
+[intercept_node.py-3] [INFO] [1795916813.268642822] [intercept_node]: INTERCEPT: catch at [ 0.109 -0.227  0.463] in 1.23 s (0.43 m from shoulder)
+[catch_executor-5] [WARN] [1795916813.271820241] [catch_executor]: still busy with the last throw, skipping this one
+[catch_goal_node.py-4] [INFO] [1795916813.271849991] [catch_goal_node]: IK ok (2 ms): (0.109, -0.227, 0.463) cup 25 deg from up, ball comes in at 25 -> [-1.12, -0.09, 1.64, -1.12, 0.00, 0.00]
+[ball_thrower.py-2] [INFO] [1795916813.411103459] [ball_thrower]: throw 1: measured v [-0.71  3.03  4.22] (vx, vy should match v_cmd; vz ~ v_cmd_z - 1.5)
+[catch_monitor.py-6] [WARN] [1795916814.451927258] [catch_monitor]: no tf for catch_point yet
+[intercept_node.py-3] [INFO] [1795916814.732122278] [intercept_node]: prediction check: ball was 0.0 cm from the predicted point
+[intercept_node.py-3] [INFO] [1795916814.808908144] [intercept_node]: ball landed -> ready for next throw
+[catch_monitor.py-6] [WARN] [1795916816.455950605] [catch_monitor]: no tf for catch_point yet
+[catch_monitor.py-6] [WARN] [1795916818.456277482] [catch_monitor]: no tf for catch_point yet
+[ball_thrower.py-2] [INFO] [1795916819.695902291] [ball_thrower]: throw 2: from [-4.45  1.59  1.29] -> target [-0.33  0.07  0.44] in 1.21 s, v_cmd [ 3.41 -1.26  5.23]  (v before push [ 0.    0.   -0.32])
+[intercept_node.py-3] [INFO] [1795916819.705753676] [intercept_node]: INTERCEPT: catch at [-0.237  0.031  0.467] in 1.23 s (0.43 m from shoulder)
+[catch_executor-5] [WARN] [1795916819.710704847] [catch_executor]: still busy with the last throw, skipping this one
+[catch_goal_node.py-4] [INFO] [1795916819.711660265] [catch_goal_node]: IK ok (4 ms): (-0.237, 0.031, 0.467) cup 28 deg from up, ball comes in at 28 -> [3.01, -0.19, 1.69, -1.01, 0.00, 0.00]
+[ball_thrower.py-2] [INFO] [1795916819.846801310] [ball_thrower]: throw 2: measured v [ 3.41 -1.26  4.15] (vx, vy should match v_cmd; vz ~ v_cmd_z - 1.5)
+[catch_monitor.py-6] [WARN] [1795916820.459084561] [catch_monitor]: no tf for catch_point yet
+[intercept_node.py-3] [INFO] [1795916821.192118966] [intercept_node]: prediction check: ball was 0.0 cm from the predicted point
+[intercept_node.py-3] [INFO] [1795916821.277899298] [intercept_node]: ball landed -> ready for next throw
+[catch_monitor.py-6] [WARN] [1795916822.460583254] [catch_monitor]: no tf for catch_point yet
+[catch_monitor.py-6] [WARN] [1795916824.465699692] [catch_monitor]: no tf for catch_point yet
+[ball_thrower.py-2] [INFO] [1795916826.113071077] [ball_thrower]: throw 3: from [0.79 4.37 1.4 ] -> target [0.02 0.28 0.41] in 1.34 s, v_cmd [-0.58 -3.05  5.83]  (v before push [ 0.   0.  -0.2])
+[intercept_node.py-3] [INFO] [1795916826.116431705] [intercept_node]: INTERCEPT: catch at [0.006 0.229 0.497] in 1.35 s (0.45 m from shoulder)
+[catch_goal_node.py-4] [INFO] [1795916826.117813581] [catch_goal_node]: IK ok (1 ms): (0.006, 0.229, 0.497) cup 23 deg from up, ball comes in at 23 -> [1.55, -0.16, 1.54, -0.99, 0.00, 0.00]
+[catch_executor-5] [WARN] [1795916826.117838540] [catch_executor]: still busy with the last throw, skipping this one
+[ball_thrower.py-2] [INFO] [1795916826.268916432] [ball_thrower]: throw 3: measured v [-0.58 -3.05  4.69] (vx, vy should match v_cmd; vz ~ v_cmd_z - 1.5)
+[catch_monitor.py-6] [WARN] [1795916826.466924826] [catch_monitor]: no tf for catch_point yet
+[intercept_node.py-3] [INFO] [1795916827.734738015] [intercept_node]: prediction check: ball was 0.0 cm from the predicted point
+[intercept_node.py-3] [INFO] [1795916827.813830256] [intercept_node]: ball landed -> ready for next throw
+[catch_monitor.py-6] [WARN] [1795916828.467899867] [catch_monitor]: no tf for catch_point yet
+[catch_monitor.py-6] [WARN] [1795916830.470827694] [catch_monitor]: no tf for catch_point yet
+[catch_monitor.py-6] [WARN] [1795916832.514997591] [catch_monitor]: no tf for catch_point yet
+[ball_thrower.py-2] [INFO] [1795916832.534705276] [ball_thrower]: throw 4: from [-0.99  3.9   1.54] -> target [-0.07  0.34  0.4 ] in 1.50 s, v_cmd [ 0.62 -2.37  6.59]  (v before push [ 0.   0.  -0.2])
+[intercept_node.py-3] [INFO] [1795916832.541912366] [intercept_node]: INTERCEPT: catch at [-0.055  0.276  0.397] in 1.52 s (0.40 m from shoulder)
+[catch_executor-5] [WARN] [1795916832.543325867] [catch_executor]: still busy with the last throw, skipping this one
+[catch_goal_node.py-4] [INFO] [1795916832.543484784] [catch_goal_node]: IK ok (1 ms): (-0.055, 0.276, 0.397) cup 17 deg from up, ball comes in at 17 -> [1.77, 0.23, 1.68, -1.62, 0.00, 0.00]
+[ball_thrower.py-2] [INFO] [1795916832.685802249] [ball_thrower]: throw 4: measured v [ 0.62 -2.37  5.55] (vx, vy should match v_cmd; vz ~ v_cmd_z - 1.5)
+[intercept_node.py-3] [INFO] [1795916834.370605139] [intercept_node]: prediction check: ball was 0.0 cm from the predicted point
+[intercept_node.py-3] [INFO] [1795916834.417211390] [intercept_node]: ball landed -> ready for next throw
+[catch_monitor.py-6] [WARN] [1795916834.515146689] [catch_monitor]: no tf for catch_point yet
+[catch_monitor.py-6] [WARN] [1795916836.516038820] [catch_monitor]: no tf for catch_point yet
+[catch_monitor.py-6] [WARN] [1795916838.519680946] [catch_monitor]: no tf for catch_point yet
+[ball_thrower.py-2] [INFO] [1795916838.973188943] [ball_thrower]: throw 5: from [ 2.63 -3.18  1.33] -> target [ 0.2  -0.2   0.48] in 1.29 s, v_cmd [-1.88  2.3   5.68]  (v before push [ 0.   0.  -0.3])
+[intercept_node.py-3] [INFO] [1795916838.979508074] [intercept_node]: INTERCEPT: catch at [ 0.151 -0.144  0.5  ] in 1.31 s (0.44 m from shoulder)
+[catch_executor-5] [WARN] [1795916838.985230204] [catch_executor]: still busy with the last throw, skipping this one
+[catch_goal_node.py-4] [INFO] [1795916838.985435288] [catch_goal_node]: IK ok (4 ms): (0.151, -0.144, 0.500) cup 23 deg from up, ball comes in at 23 -> [-0.76, -0.25, 1.60, -0.95, 0.00, 0.00]
+[ball_thrower.py-2] [INFO] [1795916839.124576664] [ball_thrower]: throw 5: measured v [-1.88  2.3   4.56] (vx, vy should match v_cmd; vz ~ v_cmd_z - 1.5)
+[catch_monitor.py-6] [WARN] [1795916840.519989226] [catch_monitor]: no tf for catch_point yet
+[intercept_node.py-3] [INFO] [1795916840.574502901] [intercept_node]: prediction check: ball was 0.0 cm from the predicted point
+[intercept_node.py-3] [INFO] [1795916840.670834447] [intercept_node]: ball landed -> ready for next throw
+[catch_monitor.py-6] [WARN] [1795916842.522160375] [catch_monitor]: no tf for catch_point yet
+[catch_monitor.py-6] [WARN] [1795916844.522239388] [catch_monitor]: no tf for catch_point yet
+[ball_thrower.py-2] [INFO] [1795916845.394799048] [ball_thrower]: throw 6: from [-4.16 -2.55  1.54] -> target [-0.28 -0.16  0.38] in 1.27 s, v_cmd [3.05 1.88 5.34]  (v before push [ 0.   0.  -0.2])
+[intercept_node.py-3] [INFO] [1795916845.400506011] [intercept_node]: INTERCEPT: catch at [-0.21  -0.115  0.429] in 1.29 s (0.40 m from shoulder)
+[catch_goal_node.py-4] [INFO] [1795916845.408691644] [catch_goal_node]: IK ok (7 ms): (-0.210, -0.115, 0.429) cup 26 deg from up, ball comes in at 26 -> [-2.64, -0.16, 1.87, -1.24, 0.00, 0.00]
+[catch_executor-5] [WARN] [1795916845.414199732] [catch_executor]: still busy with the last throw, skipping this one
+[ball_thrower.py-2] [INFO] [1795916845.545865558] [ball_thrower]: throw 6: measured v [3.05 1.88 4.24] (vx, vy should match v_cmd; vz ~ v_cmd_z - 1.5)
+[catch_monitor.py-6] [WARN] [1795916846.523539394] [catch_monitor]: no tf for catch_point yet
+[intercept_node.py-3] [INFO] [1795916846.939111141] [intercept_node]: prediction check: ball was 0.0 cm from the predicted point
+[intercept_node.py-3] [INFO] [1795916847.013809917] [intercept_node]: ball landed -> ready for next throw
+[catch_monitor.py-6] [WARN] [1795916848.523875390] [catch_monitor]: no tf for catch_point yet
+[catch_monitor.py-6] [WARN] [1795916850.523900295] [catch_monitor]: no tf for catch_point yet
+[ball_thrower.py-2] [INFO] [1795916851.831933413] [ball_thrower]: throw 7: from [ 1.3  -4.22  1.27] -> target [ 0.1  -0.28  0.48] in 1.31 s, v_cmd [-0.91  3.    5.85]  (v before push [ 0.    0.   -0.36])
+[intercept_node.py-3] [INFO] [1795916851.839161919] [intercept_node]: INTERCEPT: catch at [ 0.074 -0.182  0.469] in 1.34 s (0.41 m from shoulder)
+[catch_goal_node.py-4] [INFO] [1795916851.842307630] [catch_goal_node]: IK ok (2 ms): (0.074, -0.182, 0.469) cup 23 deg from up, ball comes in at 23 -> [-1.18, -0.35, 1.82, -1.06, 0.00, 0.00]
+[catch_executor-5] [WARN] [1795916851.843482006] [catch_executor]: still busy with the last throw, skipping this one
+[ball_thrower.py-2] [INFO] [1795916851.985795466] [ball_thrower]: throw 7: measured v [-0.91  3.    4.81] (vx, vy should match v_cmd; vz ~ v_cmd_z - 1.5)
+[catch_monitor.py-6] [WARN] [1795916852.526819777] [catch_monitor]: no tf for catch_point yet
+[intercept_node.py-3] [INFO] [1795916853.439710083] [intercept_node]: prediction check: ball was 0.0 cm from the predicted point
+[intercept_node.py-3] [INFO] [1795916853.523886949] [intercept_node]: ball landed -> ready for next throw
+[catch_monitor.py-6] [WARN] [1795916854.527560041] [catch_monitor]: no tf for catch_point yet
+[catch_monitor.py-6] [WARN] [1795916856.531055965] [catch_monitor]: no tf for catch_point yet
+[ball_thrower.py-2] [INFO] [1795916858.272490528] [ball_thrower]: throw 8: from [-4.18  1.69  1.51] -> target [-0.3   0.11  0.45] in 1.21 s, v_cmd [ 3.21 -1.31  5.06]  (v before push [ 0.    0.   -0.34])
+[intercept_node.py-3] [INFO] [1795916858.282118911] [intercept_node]: INTERCEPT: catch at [-0.216  0.071  0.475] in 1.23 s (0.43 m from shoulder)
+[catch_executor-5] [WARN] [1795916858.286575082] [catch_executor]: still busy with the last throw, skipping this one
+[catch_goal_node.py-4] [INFO] [1795916858.286585165] [catch_goal_node]: IK ok (2 ms): (-0.216, 0.071, 0.475) cup 27 deg from up, ball comes in at 27 -> [2.82, -0.23, 1.69, -0.99, 0.00, 0.00]
+[ball_thrower.py-2] [INFO] [1795916858.425206577] [ball_thrower]: throw 8: measured v [ 3.21 -1.31  3.94] (vx, vy should match v_cmd; vz ~ v_cmd_z - 1.5)
+[catch_monitor.py-6] [WARN] [1795916858.536823966] [catch_monitor]: no tf for catch_point yet
+[intercept_node.py-3] [INFO] [1795916859.720180287] [intercept_node]: prediction check: ball was 0.0 cm from the predicted point
+[intercept_node.py-3] [INFO] [1795916859.814437161] [intercept_node]: ball landed -> ready for next throw
+[catch_monitor.py-6] [WARN] [1795916860.536939121] [catch_monitor]: no tf for catch_point yet
+[catch_monitor.py-6] [WARN] [1795916862.537867352] [catch_monitor]: no tf for catch_point yet
+[catch_monitor.py-6] [WARN] [1795916864.673091314] [catch_monitor]: no tf for catch_point yet
+[ball_thrower.py-2] [INFO] [1795916864.713441766] [ball_thrower]: throw 9: from [4.53 1.27 1.59] -> target [0.33 0.07 0.4 ] in 1.35 s, v_cmd [-3.11 -0.89  5.75]  (v before push [ 0.    0.   -0.38])
+[intercept_node.py-3] [INFO] [1795916864.724318067] [intercept_node]: INTERCEPT: catch at [0.254 0.05  0.415] in 1.37 s (0.40 m from shoulder)
+[catch_goal_node.py-4] [INFO] [1795916864.729510280] [catch_goal_node]: IK ok (4 ms): (0.254, 0.050, 0.415) cup 23 deg from up, ball comes in at 23 -> [0.19, 0.00, 1.81, -1.41, 0.00, 0.00]
+[catch_executor-5] [WARN] [1795916864.729593363] [catch_executor]: still busy with the last throw, skipping this one
+[ball_thrower.py-2] [INFO] [1795916864.865273438] [ball_thrower]: throw 9: measured v [-3.11 -0.89  4.65] (vx, vy should match v_cmd; vz ~ v_cmd_z - 1.5)
+[intercept_node.py-3] [INFO] [1795916866.380074819] [intercept_node]: prediction check: ball was 0.0 cm from the predicted point
+[intercept_node.py-3] [INFO] [1795916866.431864946] [intercept_node]: ball landed -> ready for next throw
+[catch_monitor.py-6] [WARN] [1795916866.673298194] [catch_monitor]: no tf for catch_point yet
+[catch_monitor.py-6] [WARN] [1795916868.677909903] [catch_monitor]: no tf for catch_point yet
+[catch_monitor.py-6] [WARN] [1795916870.679310351] [catch_monitor]: no tf for catch_point yet
+[ball_thrower.py-2] [INFO] [1795916871.133001818] [ball_thrower]: throw 10: from [ 4.74 -0.54  1.42] -> target [ 0.39 -0.08  0.45] in 1.49 s, v_cmd [-2.93  0.31  6.65]  (v before push [ 0.    0.   -0.24])
+[intercept_node.py-3] [INFO] [1795916871.137088947] [intercept_node]: INTERCEPT: catch at [ 0.27  -0.068  0.379] in 1.52 s (0.39 m from shoulder)
+[catch_goal_node.py-4] [INFO] [1795916871.141271200] [catch_goal_node]: IK ok (1 ms): (0.270, -0.068, 0.379) cup 20 deg from up, ball comes in at 20 -> [-0.25, 0.21, 1.79, -1.65, 0.00, 0.00]
+[catch_executor-5] [WARN] [1795916871.142252076] [catch_executor]: still busy with the last throw, skipping this one
+[ball_thrower.py-2] [INFO] [1795916871.287024740] [ball_thrower]: throw 10: measured v [-2.93  0.31  5.65] (vx, vy should match v_cmd; vz ~ v_cmd_z - 1.5)
+[catch_monitor.py-6] [WARN] [1795916872.679794499] [catch_monitor]: no tf for catch_point yet
+[intercept_node.py-3] [INFO] [1795916872.975940540] [intercept_node]: prediction check: ball was 0.0 cm from the predicted point
+[intercept_node.py-3] [INFO] [1795916873.021465370] [intercept_node]: ball landed -> ready for next throw
+[catch_monitor.py-6] [WARN] [1795916874.679847596] [catch_monitor]: no tf for catch_point yet
+[catch_monitor.py-6] [WARN] [1795916876.682813563] [catch_monitor]: no tf for catch_point yet
+[ball_thrower.py-2] [INFO] [1795916877.572915680] [ball_thrower]: throw 11: from [-3.94 -2.09  1.31] -> target [-0.25 -0.11  0.45] in 1.37 s, v_cmd [2.69 1.45 6.1 ]  (v before push [ 0.    0.   -0.38])
+[intercept_node.py-3] [INFO] [1795916877.577026058] [intercept_node]: INTERCEPT: catch at [-0.181 -0.067  0.482] in 1.39 s (0.42 m from shoulder)
+[catch_goal_node.py-4] [INFO] [1795916877.579846977] [catch_goal_node]: IK ok (2 ms): (-0.181, -0.067, 0.482) cup 22 deg from up, ball comes in at 22 -> [-2.79, -0.34, 1.76, -1.03, 0.00, 0.00]
+[catch_executor-5] [WARN] [1795916877.581772687] [catch_executor]: still busy with the last throw, skipping this one
+[ball_thrower.py-2] [INFO] [1795916877.724059514] [ball_thrower]: throw 11: measured v [2.69 1.45 5.04] (vx, vy should match v_cmd; vz ~ v_cmd_z - 1.5)
+[catch_monitor.py-6] [WARN] [1795916878.682903603] [catch_monitor]: no tf for catch_point yet
+[intercept_node.py-3] [INFO] [1795916879.206050537] [intercept_node]: prediction check: ball was 0.0 cm from the predicted point
+[intercept_node.py-3] [INFO] [1795916879.294855777] [intercept_node]: ball landed -> ready for next throw
+[catch_monitor.py-6] [WARN] [1795916880.682997718] [catch_monitor]: no tf for catch_point yet
+[catch_monitor.py-6] [WARN] [1795916882.685689578] [catch_monitor]: no tf for catch_point yet
+[ball_thrower.py-2] [INFO] [1795916883.989745857] [ball_thrower]: throw 12: from [-3.63  1.82  1.55] -> target [-0.28  0.1   0.45] in 1.35 s, v_cmd [ 2.48 -1.28  5.79]  (v before push [ 0.   0.  -0.2])
+[intercept_node.py-3] [INFO] [1795916884.000386908] [intercept_node]: INTERCEPT: catch at [-0.211  0.062  0.449] in 1.37 s (0.40 m from shoulder)
+[catch_executor-5] [WARN] [1795916884.004128702] [catch_executor]: still busy with the last throw, skipping this one
+[catch_goal_node.py-4] [INFO] [1795916884.004886328] [catch_goal_node]: IK ok (2 ms): (-0.211, 0.062, 0.449) cup 20 deg from up, ball comes in at 20 -> [2.85, -0.18, 1.82, -1.29, 0.00, 0.00]
+[ball_thrower.py-2] [INFO] [1795916884.141272065] [ball_thrower]: throw 12: measured v [ 2.48 -1.28  4.75] (vx, vy should match v_cmd; vz ~ v_cmd_z - 1.5)
+[catch_monitor.py-6] [WARN] [1795916884.687920888] [catch_monitor]: no tf for catch_point yet
+[intercept_node.py-3] [INFO] [1795916885.642263085] [intercept_node]: prediction check: ball was 0.0 cm from the predicted point
+[intercept_node.py-3] [INFO] [1795916885.703514468] [intercept_node]: ball landed -> ready for next throw
+[catch_monitor.py-6] [WARN] [1795916886.688468855] [catch_monitor]: no tf for catch_point yet
+[catch_monitor.py-6] [WARN] [1795916888.688739314] [catch_monitor]: no tf for catch_point yet
+[ball_thrower.py-2] [INFO] [1795916890.432096391] [ball_thrower]: throw 13: from [-2.7   3.4   1.42] -> target [-0.19  0.28  0.44] in 1.21 s, v_cmd [ 2.08 -2.59  5.14]  (v before push [ 0.    0.   -0.34])
+[intercept_node.py-3] [INFO] [1795916890.442222108] [intercept_node]: INTERCEPT: catch at [-0.128  0.205  0.468] in 1.23 s (0.43 m from shoulder)
+[catch_executor-5] [WARN] [1795916890.445057235] [catch_executor]: still busy with the last throw, skipping this one
+[catch_goal_node.py-4] [INFO] [1795916890.445186693] [catch_goal_node]: IK ok (1 ms): (-0.128, 0.205, 0.468) cup 26 deg from up, ball comes in at 26 -> [2.13, -0.15, 1.66, -1.06, 0.00, 0.00]
+[ball_thrower.py-2] [INFO] [1795916890.583012346] [ball_thrower]: throw 13: measured v [ 2.08 -2.59  4.08] (vx, vy should match v_cmd; vz ~ v_cmd_z - 1.5)
+[catch_monitor.py-6] [WARN] [1795916890.689129474] [catch_monitor]: no tf for catch_point yet
+[intercept_node.py-3] [INFO] [1795916891.910569166] [intercept_node]: prediction check: ball was 0.0 cm from the predicted point
+[intercept_node.py-3] [INFO] [1795916891.977955804] [intercept_node]: ball landed -> ready for next throw
+[catch_monitor.py-6] [WARN] [1795916892.690826752] [catch_monitor]: no tf for catch_point yet
+[catch_monitor.py-6] [WARN] [1795916894.691069521] [catch_monitor]: no tf for catch_point yet
+[catch_monitor.py-6] [WARN] [1795916896.824514430] [catch_monitor]: no tf for catch_point yet
+[ball_thrower.py-2] [INFO] [1795916896.848281366] [ball_thrower]: throw 14: from [0.53 4.14 1.43] -> target [-0.02  0.35  0.43] in 1.22 s, v_cmd [-0.45 -3.11  5.17]  (v before push [ 0.    0.   -0.22])
+[intercept_node.py-3] [INFO] [1795916896.857251665] [intercept_node]: INTERCEPT: catch at [-0.031  0.272  0.434] in 1.24 s (0.42 m from shoulder)
+[catch_goal_node.py-4] [INFO] [1795916896.859978833] [catch_goal_node]: IK ok (1 ms): (-0.031, 0.272, 0.434) cup 24 deg from up, ball comes in at 24 -> [1.69, 0.05, 1.66, -1.29, 0.00, 0.00]
+[catch_executor-5] [WARN] [1795916896.860438917] [catch_executor]: still busy with the last throw, skipping this one
+[ball_thrower.py-2] [INFO] [1795916896.999242694] [ball_thrower]: throw 14: measured v [-0.45 -3.11  4.03] (vx, vy should match v_cmd; vz ~ v_cmd_z - 1.5)

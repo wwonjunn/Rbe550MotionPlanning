@@ -4,7 +4,7 @@ ball_thrower:
     world_name: catch_world
     seed: 1
     num_throws: 0           # 0 = forever
-    throw_period: 4.0       # s between throws
+    throw_period: 6.0       # s between throws
 
     spawn_min: [4.0, -0.6, 1.2] 
     spawn_max: [5.0, 0.6, 1.6]
@@ -12,8 +12,8 @@ ball_thrower:
     target_center: [0.35, 0.0, 0.45] # catch zone in front of the arm
     target_radius: 0.08
 
-    flight_time_min: 0.9
-    flight_time_max: 1.1
+    flight_time_min: 1.2
+    flight_time_max: 1.5
 
     ball_mass: 0.056   
     physics_step: 0.001   

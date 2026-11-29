@@ -75,7 +75,7 @@ class InterceptNode(Node):
         # not flying and reset
         if not (self.speed_min < speed < self.speed_max and p[2] > 0.05):
             if self.commit is not None:
-                self.get_logger().info('ball landed -> ready for next throw')
+                self.get_logger().debug('ball landed -> ready for next throw')
             self.flight_count, self.commit, self.checked = 0, None, False
             return
         self.flight_count += 1
@@ -87,7 +87,7 @@ class InterceptNode(Node):
                 a = (t_c - prev[0]) / (t - prev[0]) # where ball was exactly at t_c
                 actual = prev[1] + a * (p - prev[1])
                 err = np.linalg.norm(actual - q_c)
-                self.get_logger().info(f'prediction check: ball was {err * 100:.1f} cm from the predicted point')
+                self.get_logger().debug(f'prediction check: ball was {err * 100:.1f} cm from the predicted point')
                 self.checked = True
             if t < t_c:
                 self.publish_target(t_c, q_c) # keep republishing for late listeners
@@ -98,7 +98,7 @@ class InterceptNode(Node):
             return
         result = self.predict(t, p, v)
         if result is None:
-            self.get_logger().info('ball in flight but never reachable', throttle_duration_sec=1.0)
+            self.get_logger().debug('ball in flight but never reachable', throttle_duration_sec=1.0)
             return
         t_c, q_c, arc = result
         self.commit, self.checked = (t_c, q_c), False
