@@ -7,6 +7,7 @@ import threading
 import time
 
 import numpy as np
+import math
 import rclpy
 from rclpy.node import Node
 from std_msgs.msg import Empty
@@ -16,9 +17,9 @@ from nav_msgs.msg import Odometry
 from visualization_msgs.msg import Marker
 from ros_gz_interfaces.msg import Entity, EntityWrench
 from ros_gz_interfaces.srv import SpawnEntity, DeleteEntity
+from the_8th_leg_interfaces.srv import ThrowPlan
 
 G = np.array([0.0, 0.0, -9.81])
-
 
 class BallThrower(Node):
     def __init__(self):
@@ -39,8 +40,11 @@ class BallThrower(Node):
         self.declare_parameter('physics_step', 0.001)
         self.declare_parameter('push_latency', 0.02)
         self.declare_parameter('start_delay', 8.0) # s, let the arm get to ready first
+        self.declare_parameter('USE_LOGGER', True)
 
         prm = lambda n: self.get_parameter(n).value
+        self.USE_LOGGER = bool(prm('USE_LOGGER'))
+        
         world = prm('world_name')
         self.rng = random.Random(prm('seed'))
         self.num_throws = prm('num_throws')
@@ -57,6 +61,21 @@ class BallThrower(Node):
         self.last_z = None # latest ball height, for the detach check
         self.last_z_time = 0.0
 
+        # wind properties 
+        self.max_wind_xy_angle = 0.5236 # rads
+        self.max_wind_yz_angle = 0.2618 # rads
+        self.max_wind_accel = 0.15 # m/s^2
+        self.wind_u_hat = np.array([0.0, 0.0, -1.0]) # wind orientation
+        self.t_wind_seeded = 0.0
+        # wind perturbs by gusts 
+        self.gust_freq = self.rng.uniform(0.5, 3.0)   # Hz (slow gusts)
+        self.gust_phase = self.rng.uniform(0.0, 2.0*math.pi)
+        self.gust_amp = 0.05  # +/- 5% modulation around F_wind
+        
+        self.F_wind = np.array([0.0, 0.0, 0.0])
+        self.dt_wind = 0.01 # 10x of self.dt 
+        self.use_wind = False # toggle wind between throws
+    
         # ---- ROS interfaces ----
         self.spawn_cli = self.create_client(SpawnEntity, f'/world/{world}/create')
         self.delete_cli = self.create_client(DeleteEntity, f'/world/{world}/remove')
@@ -64,12 +83,46 @@ class BallThrower(Node):
         self.detach_pub = self.create_publisher(Empty, '/ball/detach', 10)
         self.marker_pub = self.create_publisher(Marker, '/ball/target_marker', 10)
         self.create_subscription(Odometry, '/ball/state', self.on_state, 10)
+        if self.USE_LOGGER:
+            self.throw_i = 0
+            self.create_service(ThrowPlan, 'thrower/throw', self.handle_throw_request)
 
+        self.p0 = None 
+        self.p_target = None
+        self.T_p = None
+        self.seed_throw()
         self.samples = []
 
+        # service handlers 
+        self.seed_throw_req = False
+        self.run_service_throw = False
+        self.mtx = threading.Lock() 
+
+        self.ENABLE_WIND = True # Enables/disables wind for testing
+        self.SEED_WIND_ONCE = True # Sample wind and dont reset 
+        self.TEST_KALMAN_WIND = True # runs logger to csv on kalman accuracy
         # Throws run in their own thread so it can wait on service replies
-        # while rclpy.spin() (main thread) keeps processing those replies.
+        # while rclpy.spin() (main thread) keeps processing those replies     
         threading.Thread(target=self.throw_loop, daemon=True).start()
+        # Continously applies a wind force when self.use_wind is True. 
+        threading.Thread(target=self.run_wind, daemon=True).start()
+
+    def handle_throw_request(self, request, response):
+        """Runs a single throw. """
+        self.seed_throw_req = bool(request.update_seed)
+        with self.mtx:
+            if self.seed_throw_req: 
+                self.set_wind(True) # turn on it not already
+                self.seed_throw()
+                self.seed_wind()
+                self.SEED_WIND_ONCE = True  # only seed on-request here
+            self.run_service_throw = True
+
+        accel = self.F_wind / self.mass
+        response.ax = float(accel[0])
+        response.ay = float(accel[1])
+        response.az = float(accel[2])
+        return response
 
     def on_state(self, msg):
         # keep only position + its sim-time stamp; Gazebo's velocity field is unreliable here
@@ -109,19 +162,85 @@ class BallThrower(Node):
                 return self.target_center + self.target_radius * d
 
     def throw_loop(self):
+        i = 0
+        self.set_wind(True)
+        while rclpy.ok() and (self.num_throws == 0 or i < self.num_throws):
+            time.sleep(0.2) # small delay for resetting wind
+            if self.USE_LOGGER:
+                with self.mtx:
+                    run_throw = self.run_service_throw 
+                    self.run_service_throw = False
+                if run_throw:
+                    self.throw_once(i)
+            elif not self.USE_LOGGER:
+                self.seed_wind()
+                self.throw_once(i)
+                self.seed_throw()
+                if not self.SEED_WIND_ONCE:
+                    self.seed_wind()
+                i += 1
+            time.sleep(self.period)
+        self.get_logger().info('done throwing')
+
+    def set_wind(self, toggle: bool):
+        """Toggles random wind during free-fall """
+        self.use_wind = toggle and self.ENABLE_WIND
+        if self.use_wind:
+            self.t_wind_seeded = time.time()
+    
+    def seed_wind(self):
+        """Samples a random wind force with orientation. """
+        accel = self.rng.random() * self.max_wind_accel
+        vec = np.array([self.rng.gauss(0.0, 1.0) for _ in range(3)])
+        vec_norm = np.linalg.norm(vec) 
+        self.wind_u_hat = vec / vec_norm if vec_norm >= 1e-8 else np.array([1.0, 0.0, 0.0])
+        # wind force with orientation
+        self.F_wind = self.wind_u_hat * self.mass*accel
+        # seed the gust properties 
+        self.gust_freq = self.rng.uniform(0.5, 2.0)   # Hz (slow gusts)
+        self.gust_phase = self.rng.uniform(0.0, 2.0*math.pi)
+        self.get_logger().info(f"Wind set as {"ON" if self.ENABLE_WIND else "OFF"}, with avg force of F={self.F_wind} Newtons")
+
+    def run_wind(self):
+        """Applies a single time-step wrench to simulate wind. """ 
+        while rclpy.ok():
+            if self.use_wind and self.F_wind is not None:
+                scale = self.dt_wind / self.dt
+
+                # the force from wind and gusts 
+                delta_t = time.time() - self.t_wind_seeded
+                gust_accel = self.gust_amp*math.sin(2.0*math.pi*self.gust_freq*delta_t + self.gust_phase)
+                u_hat = self.wind_u_hat
+                F = self.F_wind + (u_hat*self.mass*gust_accel)
+
+                w = EntityWrench()
+                w.entity.name = 'ball::ball_link'
+                w.entity.type = Entity.LINK
+                w.wrench.force.x = float(scale*F[0])
+                w.wrench.force.y = float(scale*F[1])
+                w.wrench.force.z = float(scale*F[2])
+                self.wrench_pub.publish(w) 
+            # wait a wind-time step (little slower that gz for publishing stability)
+            time.sleep(self.dt_wind)
+
+    def seed_throw(self):
+        theta = self.rng.uniform(0.0, 2.0*np.pi)
+        R = self.rng.uniform(4.0, 5.0)
+        p0_z = self.rng.uniform(1.2, 1.6)
+        p0_x, p0_y = R*np.cos(theta), R*np.sin(theta)
+        # array for initial position
+        self.p0 = np.array([p0_x, p0_y, p0_z])
+        
+        self.p_target = np.array([0.33 * np.cos(theta), 0.33 * np.sin(theta), 0.45]) + self.random_target() - self.target_center
+        self.T_p = self.rng.uniform(self.t_min, self.t_max)
+
+    def throw_once(self, i):
         self.get_logger().info('waiting for Gazebo spawn/remove services...')
         time.sleep(self.get_parameter('start_delay').value)
         self.spawn_cli.wait_for_service()
         self.delete_cli.wait_for_service()
         self.get_logger().info('services ready')
-        i = 0
-        while rclpy.ok() and (self.num_throws == 0 or i < self.num_throws):
-            self.throw_once(i)
-            i += 1
-            time.sleep(self.period)
-        self.get_logger().info('done throwing')
 
-    def throw_once(self, i):
         # remove last throw's ball 
         self.detach_pub.publish(Empty())
         dreq = DeleteEntity.Request()
@@ -131,11 +250,9 @@ class BallThrower(Node):
         time.sleep(0.2)
 
         # spawn anywhere on a ring around the arm, aim at the side facing the thrower
-        th = self.rng.uniform(0.0, 2.0 * np.pi)
-        R = self.rng.uniform(4.0, 5.0)
-        p0 = np.array([R * np.cos(th), R * np.sin(th), self.rng.uniform(1.2, 1.6)])
-        target = np.array([0.33 * np.cos(th), 0.33 * np.sin(th), 0.45]) + self.random_target() - self.target_center
-        T = self.rng.uniform(self.t_min, self.t_max)
+        p0 = self.p0
+        p_target = self.p_target
+        T = self.T_p
 
         # spawn the ball at rest at p0
         sreq = SpawnEntity.Request()
@@ -179,18 +296,19 @@ class BallThrower(Node):
         tau = self.latency
         p_now = p + v * tau + 0.5 * G * tau ** 2
         v_now = v + G * tau
-        v_need = (target - p_now - 0.5 * G * T ** 2) / T
+        v_need = (p_target - p_now - 0.5 * G * T ** 2) / T
 
         # push
         F = self.mass * (v_need - v_now) / self.dt
         w = EntityWrench()
         w.entity.name = 'ball::ball_link'
         w.entity.type = Entity.LINK
+        
         w.wrench.force.x, w.wrench.force.y, w.wrench.force.z = float(F[0]), float(F[1]), float(F[2])
         t_push = time.time()
         self.wrench_pub.publish(w)
-        self.publish_markers(target, p_now, v_need, T)
-        self.get_logger().info(f'throw {i}: from {np.round(p0, 2)} -> target {np.round(target, 2)} '
+        self.publish_markers(p_target, p_now, v_need, T)
+        self.get_logger().info(f'throw {i}: from {np.round(p0, 2)} -> target {np.round(self.p_target, 2)} '
                                f'in {T:.2f} s, v_cmd {np.round(v_need, 2)}  (v before push {np.round(v, 2)})')
 
         time.sleep(0.15)

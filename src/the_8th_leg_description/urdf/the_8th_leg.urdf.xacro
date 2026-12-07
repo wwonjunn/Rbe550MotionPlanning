@@ -109,8 +109,8 @@
         <child link="link_4"/>
         <origin xyz="0 0 ${link3_upperArmLength}"/>
         <axis xyz="0 1 0"/>
-        <limit lower="${radians(-33)}" upper="${radians(150)}" effort="${joint_effort}" velocity="${joint_velocity}"/>
-        <dynamics damping="${joint_damping}" friction="0.0"/>
+        <limit lower="${radians(-33)}" upper="${radians(160)}" effort="${joint_effort}" velocity="${joint_velocity}"/>
+        <dynamics damping="2.0" friction="0.0"/>
     </joint>
 
     <!-- JOINT 4 : Wrist pitch, + tips forward toward +X -->

@@ -22,6 +22,7 @@ find_package(tf2_geometry_msgs REQUIRED)
 find_package(moveit_ros_planning_interface REQUIRED)
 find_package(ros_gz_interfaces REQUIRED)
 find_package(sensor_msgs REQUIRED)
+find_package(the_8th_leg_interfaces REQUIRED)
 
 add_executable(rrt_planner src/rrt_planner.cpp)
 target_include_directories(rrt_planner PUBLIC
@@ -76,6 +77,7 @@ ${moveit_ros_planning_TARGETS}
 ${visualization_msgs_TARGETS}
 ${moveit_ros_planning_interface_TARGETS}
 ${sensor_msgs_TARGETS}
+trajectory_msgs::trajectory_msgs
 )
 
 install(TARGETS rrt_planner rrt_planner_star DESTINATION lib/${PROJECT_NAME})

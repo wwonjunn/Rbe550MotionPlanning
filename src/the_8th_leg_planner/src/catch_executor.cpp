@@ -24,6 +24,8 @@
 #include <moveit/robot_trajectory/robot_trajectory.hpp>
 #include <moveit/trajectory_processing/time_optimal_trajectory_generation.hpp>
 #include <moveit/move_group_interface/move_group_interface.hpp>
+#include <trajectory_msgs/msg/joint_trajectory.hpp>
+
 
 // catch stuff
 #include <mutex>
@@ -143,6 +145,9 @@ int main(int argc, char** argv) {
   // create node for param, makes sure it takes input params
   auto node = std::make_shared<rclcpp::Node>("catch_executor",
       rclcpp::NodeOptions().automatically_declare_parameters_from_overrides(true));
+  auto directTrajPub = node->create_publisher<trajectory_msgs::msg::JointTrajectory>(
+    "arm_controller/joint_trajectory", 10);
+
 
   // Spin in the background so MoveIt's monitors can receive messages
   rclcpp::executors::MultiThreadedExecutor exec;
@@ -559,6 +564,14 @@ int main(int argc, char** argv) {
   RCLCPP_INFO(node->get_logger(), "catch executor ready (catch budget %.0f ms, speed %.0f%%), waiting for /intercept/joint_goal",
               catchBudgetMs, catchScale * 100.0);
 
+  for (const auto &id : scene->getWorld()->getObjectIds()) {
+    RCLCPP_INFO(node->get_logger(), "  world object: '%s'", id.c_str());
+  }
+  RCLCPP_INFO(node->get_logger(), "home valid: %d", isValid(rest));
+  RCLCPP_INFO(node->get_logger(), "rest (%s) values: %s | valid: %d",
+            restPose.c_str(), str(rest).c_str(), isValid(rest));
+
+
   while (rclcpp::ok()) {
     CatchGoal g;
     {
@@ -609,7 +622,20 @@ int main(int argc, char** argv) {
     }
 
     if (planFromHere(rest, returnBudgetMs) && makeTraj(bestPath, returnScale, trajMsg, motionS)) {
-      mgi.execute(trajMsg);
+      RCLCPP_INFO(node->get_logger(), "RETURNING to rest pose: %zu waypoints, duration %.2f s, start=%s -> end=%s",
+                  trajMsg.joint_trajectory.points.size(), motionS,
+                  str(trajMsg.joint_trajectory.points.front().positions).c_str(),
+                  str(trajMsg.joint_trajectory.points.back().positions).c_str());
+      auto res = mgi.execute(trajMsg);
+      Config afterQ;
+      psm->getStateMonitor()->getCurrentState()->copyJointGroupPositions(jmg, afterQ);
+      RCLCPP_INFO(node->get_logger(), "AFTER return (code %d): %s", res.val, str(afterQ).c_str());
+
+      if (res != moveit::core::MoveItErrorCode::SUCCESS) {
+        Config stuckQ;
+        psm->getStateMonitor()->getCurrentState()->copyJointGroupPositions(jmg, stuckQ);
+        RCLCPP_ERROR(node->get_logger(), "Return execute() failed (code %d) at %s",
+                     res.val, str(stuckQ).c_str());}
     } else {
       RCLCPP_WARN(node->get_logger(), "couldnt plan back to %s", restPose.c_str());
     }
