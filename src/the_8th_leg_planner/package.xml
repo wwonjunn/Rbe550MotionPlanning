@@ -22,6 +22,8 @@
   <depend>moveit_ros_planning_interface</depend>
   <depend>ros_gz_interfaces</depend>
   <depend>sensor_msgs</depend>
+  <depend>trajectory_msgs</depend>
+  <depend>the_8th_leg_interfaces</depend>
   
   <exec_depend>rclpy</exec_depend>
   <exec_depend>python3-numpy</exec_depend>

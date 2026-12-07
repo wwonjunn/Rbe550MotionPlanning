@@ -4,6 +4,7 @@
         <chain base_link="base_link" tip_link="catch_point"/>
     </group>
    
+   
     <group_state name="home" group="arm">
         <joint name="base_yaw_joint" value="0"/>
         <joint name="elbow_pitch_joint" value="1"/>

@@ -2,9 +2,9 @@ ball_thrower:
   ros__parameters:
     use_sim_time: true
     world_name: catch_world
-    seed: 1
+    seed: 2
     num_throws: 0           # 0 = forever
-    throw_period: 6.0       # s between throws
+    throw_period: 8.0       # s between throws
 
     spawn_min: [4.0, -0.6, 1.2] 
     spawn_max: [5.0, 0.6, 1.6]
@@ -18,3 +18,5 @@ ball_thrower:
     ball_mass: 0.056   
     physics_step: 0.001   
     push_latency: 0.02
+
+    USE_LOGGER: true
